@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Về chúng tôi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- Header auto import -->
+    <div id="header"></div>
+    <script>
+      fetch("header.html")
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("header").innerHTML = html;
+
+          const path = location.pathname.split("/").pop();
+          document.querySelectorAll(".topnav a").forEach(a => {
+            if (a.getAttribute("href") === path) a.classList.add("active");
+          });
+        });
+    </script>
+
+    <!-- Nội dung trang -->
+    <main class="content">
+      <div class="card">
+        <h1 class="page-title">👥 Đội ngũ thực hiện dự án</h1>
+
+        <div class="team-list">
+          <div class="member">
+            <div class="avatar">V</div>
+            <div class="name">Lê Huy Thế Vinh</div>
+          </div>
+
+          <div class="member">
+            <div class="avatar">V</div>
+            <div class="name">Vũ Thiên Văn</div>
+          </div>
+
+          <div class="member">
+            <div class="avatar">K</div>
+            <div class="name">Gia Kiệt</div>
+          </div>
+
+          <div class="member">
+            <div class="avatar">M</div>
+            <div class="name">Quang Minh</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

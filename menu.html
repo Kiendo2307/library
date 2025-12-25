@@ -1,0 +1,27 @@
+<div class="global-bg"></div>
+<div id="menu"></div>
+<script>
+  // Tải menu + nền từ menu.html
+  fetch("menu.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("menu").innerHTML = html;
+
+      // đặt "active" đúng trang
+      const path = location.pathname.split("/").pop();
+      document.querySelectorAll(".topnav a").forEach(a => {
+        if (a.getAttribute("href") === path) a.classList.add("active");
+      });
+    });
+</script>
+
+<header class="global-header">
+  <h1>📚 Thư viện bài học</h1>
+  <nav class="topnav">
+    <a href="index.html">Home</a>
+    <a href="https://dilib.vn" target="_blank">Thư viện</a>
+    <a href="tutor.html">Gia sư online</a>
+    <a href="about.html">Về chúng tôi</a>
+    <a href="login.html">Đăng nhập</a>
+  </nav>
+</header>

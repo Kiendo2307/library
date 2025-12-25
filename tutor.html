@@ -1,0 +1,57 @@
+
+
+
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Thư viện</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div id="header"></div>
+
+    <script>
+  fetch("header.html")
+    .then(res => res.text())
+    .then(html => document.getElementById("header").innerHTML = html)
+    .then(() => {
+      const path = location.pathname.split("/").pop();
+      document.querySelectorAll(".topnav a").forEach(a => {
+        if (a.getAttribute("href") === path) a.classList.add("active");
+      });
+    });
+
+  // 👉 Thêm đoạn này để bắt sự kiện nút Gửi
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("sendBtn").addEventListener("click", () => {
+      console.log(1);
+    });
+  });
+</script>
+
+
+    <main class="content">
+  <div class="chatbox">
+    <h2>💬 Gia sư hỗ trợ học tập</h2>
+    <p>Thầy/cô và học sinh có thể hỏi bất kỳ câu hỏi nào.</p>
+
+    <!-- vùng hiển thị tin nhắn -->
+    <div class="chat-display" id="chatDisplay">
+      <div class="msg bot">👋 Xin chào! Hãy đặt câu hỏi nhé.</div>
+    </div>
+
+    <!-- vùng nhập tin nhắn -->
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Nhập câu hỏi..." />
+      <button id="sendBtn">Gửi</button>
+    </div>
+  </div>
+</main>
+
+
+  </div>
+</body>
+</html>

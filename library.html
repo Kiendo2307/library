@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Thư viện</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="global-bg"></div>
+
+  <div class="container">
+    <div id="header"></div>
+
+    <script>
+      fetch("header.html")
+        .then(res => res.text())
+        .then(html => document.getElementById("header").innerHTML = html)
+        .then(() => {
+          const path = location.pathname.split("/").pop();
+          document.querySelectorAll(".topnav a").forEach(a => {
+            if (a.getAttribute("href") === path) a.classList.add("active");
+          });
+        });
+    </script>
+
+    <main class="content">
+  <div class="card">
+    <h1 class="page-title">📚 Thư viện môn học</h1>
+
+    <ul class="list-links">
+      <li><a href="https://thcs.toanmath.com/sach-giao-khoa-toan-thcs" target="_blank">📐 Toán học</a></li>
+      <li><a href="https://thichvanhoc.com.vn/tong-hop-file-sach-giao-khoa" target="_blank">📖 Ngữ văn</a></li>
+      <li><a href="https://gs.hoclieu.vn/" target="_blank">🇬🇧 Tiếng Anh</a></li>
+    </ul>
+  </div>
+</main>
+
+  </div>
+</body>
+</html>
